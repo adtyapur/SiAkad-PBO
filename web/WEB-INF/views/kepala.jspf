@@ -1,0 +1,29 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
+<!doctype html>
+<html lang="id">
+  <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title><c:out value="${judul}"/> · SiAkad</title><link rel="stylesheet" href="<c:url value='/assets/app.css'/>">
+  </head>
+  <body>
+    <a class="skip" href="#konten">Langsung ke isi</a>
+    <header>
+    <nav aria-label="Navigasi utama"><a class="brand" href="<c:url value='/app'/>"><span aria-hidden="true" class="symbol">S</span>SiAkad</a>
+      <c:if test="${not empty aktor}"><a href="<c:url value='/app'/>">Beranda</a>
+        <c:if test="${aktor.peran eq 'PENGURUS_AKADEMIK'}"><a href="<c:url value='/akademik'/>">Pengguna</a><a href="<c:url value='/akademik?tab=katalog'/>">Mata kuliah</a>
+        </c:if>
+        <c:if test="${aktor.peran ne 'DOSEN'}"><a href="<c:url value='/krs'/>">KRS</a>
+        </c:if>
+        <c:if test="${aktor.peran eq 'DOSEN'}"><a href="<c:url value='/nilai'/>">Nilai</a>
+        </c:if>
+        <c:if test="${aktor.peran eq 'MAHASISWA'}"><a href="<c:url value='/rekap'/>">Hasil studi</a>
+        </c:if>
+        <form class="logout" action="<c:url value='/akun'/>" method="post">
+          <%@ include file="token.jspf" %><button class="quiet" name="aksi" value="logout">Keluar</button>
+        </form>
+      </c:if>
+    </nav></header>
+    <main id="konten">
+      <c:if test="${not empty pesan}"><p class="notice" role="status"><c:out value="${pesan}"/></p>
+      </c:if>

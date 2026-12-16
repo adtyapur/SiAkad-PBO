@@ -1,0 +1,1 @@
+<input type="hidden" name="mahasiswa" value="${fn:escapeXml(pemilik)}"><input type="hidden" name="semester" value="${fn:escapeXml(param.semester)}">
